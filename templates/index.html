@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Recipe Maker 🍽️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Raleway', sans-serif;
+            background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836');
+            background-size: cover;
+            background-position: center;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .overlay {
+            background-color: rgba(255, 255, 255, 0.9);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ff5722;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 14px;
+            margin: 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px 25px;
+            background-color: #ff5722;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #e64a19;
+        }
+
+        .recipe-box, .history-item {
+            background: #fff7f0;
+            padding: 15px;
+            margin-top: 20px;
+            border-left: 6px solid #ff9800;
+            border-radius: 10px;
+        }
+
+        .history {
+            margin-top: 30px;
+        }
+
+        .history-item {
+            margin-bottom: 12px;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #444;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <div class="container">
+            <h1>🍳 AI Recipe Maker</h1>
+            <form method="post">
+                <label class="label" for="query">Enter ingredients or ask for a recipe:</label>
+                <input type="text" name="query" id="query" required placeholder="e.g., Give me a poha recipe">
+                <button type="submit">Get Recipe</button>
+            </form>
+
+            {% if recipe %}
+            <div class="recipe-box">
+                <h2>🔹 Recipe Result</h2>
+                <p>{{ recipe }}</p>
+            </div>
+            {% endif %}
+
+            {% if history %}
+            <div class="history">
+                <h3>🕘 Previous Recipes</h3>
+                {% for r in history %}
+                    <div class="history-item">{{ r }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
